@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crumb.elixpo</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>crumb.elixpo</h1>
+<p class="desc">Crumb is Elixpo&#x27;s self-hosted autonomous Rust agent harness and natural-language</p>
+<div class="forknote">This is a fork of <a href="https://github.com/elixpo/crumb.elixpo">elixpo/crumb.elixpo</a>, kept for reference and contributions. It is not an original project.</div>
+<article><h1 align="center">
+  <a target="_blank" rel="noopener noreferrer" href="crumb.elixpo/public/favicon.png"><img src="crumb.elixpo/public/favicon.png" width="42" height="42" alt="Crumb panda" style="max-width: 100%; height: auto; max-height: 42px;"></a>
+  <br>
+  Crumb CLI
+</h1>
+<p align="center">
+  <strong>Your terminal, with an agent that actually gets the work done.</strong>
+</p>
+<p align="center">
+  Ask naturally. Keep using the commands you know. Stay in control.
+</p>
+<p align="center">
+  <a href="https://crumb.elixpo.com" rel="nofollow">Website</a> ·
+  <a href="https://crumb.elixpo.com/docs" rel="nofollow">Docs</a> ·
+  <a href="https://github.com/elixpo/crumb.elixpo/issues">Ideas &amp; feedback</a>
+</p>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="crumb.elixpo/public/og-image.png"><img src="crumb.elixpo/public/og-image.png" alt="Crumb natural-language terminal" width="100%" style="max-width: 100%;"></a>
+</p>
+<h2>Install</h2>
+<p>Linux and macOS:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl --proto <span class="pl-s"><span class="pl-pds">'</span>=https<span class="pl-pds">'</span></span> --tlsv1.2 -LsSf \
+  https://raw.githubusercontent.com/elixpo/crumb.elixpo/main/install.sh <span class="pl-k">|</span> sh</pre></div>
+<p>Windows PowerShell:</p>
+<div class="highlight highlight-source-powershell"><pre class="notranslate">irm https:<span class="pl-k">//</span><span class="pl-c1">raw.githubusercontent.com</span><span class="pl-k">/</span>elixpo<span class="pl-k">/</span>crumb.elixpo<span class="pl-k">/</span>main<span class="pl-k">/</span>install.ps1 <span class="pl-k">|</span> iex</pre></div>
+<p>Scoop (Windows):</p>
+<div class="highlight highlight-source-powershell"><pre class="notranslate">scoop bucket add elixpo https:<span class="pl-k">//</span><span class="pl-c1">github.com</span><span class="pl-k">/</span>elixpo<span class="pl-k">/</span>crumb.elixpo
+scoop install elixpo<span class="pl-k">/</span>crumb</pre></div>
+<p>Homebrew (macOS and Linux):</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">brew tap elixpo/crumb https://github.com/elixpo/crumb.elixpo
+brew install elixpo/crumb/crumb</pre></div>
+<p>Debian unstable:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install crumb</pre></div>
+<p>The Debian package is built by Debian from source against Debian's own Rust<br>
+crates, so it can trail the latest release.</p>
+<p>The installer downloads the matching GitHub Release asset, verifies its<br>
+SHA-256 checksum, and installs <code class="notranslate">crumb</code> into a user-owned directory. See the<br>
+<a href="docs/development/release-process.md">release process</a> for version pinning,<br>
+signature verification, supported platforms, and uninstall instructions.</p>
+<h2>The goal</h2>
+<p>Crumb turns the terminal into a capable teammate. Tell it what you want done, let it use the tools you approve, and get a clear report when the work is finished.</p>
+<p>It is made for people who want the speed of an AI agent without giving up the control, familiarity, or power of their own terminal.</p>
+<h2>What you can do</h2>
+<ul>
+<li>Ask Crumb to investigate, build, fix, search, or explain.</li>
+<li>Use normal Bash, Zsh, and PowerShell commands as usual.</li>
+<li>Watch commands, file edits, progress, and results while Crumb works.</li>
+<li>Steer, pause, cancel, or continue a task at any time.</li>
+<li>Keep useful context across sessions without losing sight of what is stored.</li>
+<li>Add skills and connect services when you need them.</li>
+<li>Choose how much access Crumb has—and change it whenever you want.</li>
+</ul>
+<p>Try requests like:</p>
+<blockquote>
+<p>Find out why the tests are failing, fix the problem, and tell me what changed.</p>
+</blockquote>
+<blockquote>
+<p>Check whether I am signed in to GitHub and show me the current branch.</p>
+</blockquote>
+<blockquote>
+<p>Research this error, compare the likely fixes, and apply the safest one.</p>
+</blockquote>
+<h2>Clear while it works</h2>
+<p>Crumb keeps the important parts visible: what it is doing, which tools it is using, how long commands take, what files changed, and how much context has been used. Detailed tool output stays out of the way until you choose to open it.</p>
+<p>When a task runs for more than a few seconds, Crumb asks your terminal for a desktop notification once it finishes or needs your approval, so you can switch away while it works. Kitty, iTerm2, WezTerm, Ghostty and foot show a notification; other terminals get the bell. Set <code class="notranslate">CRUMB_NOTIFICATIONS=off</code> to turn this off.</p>
+<h2>You stay in charge</h2>
+<p>Crumb asks before sensitive actions, keeps permissions in your hands, and shows the exact command it wants to run. You can work in planning mode, approve one action at a time, or allow broader access for a trusted workspace.</p>
+<p>On Linux, commands Crumb runs for you are also confined by the kernel (Landlock): they can read your system, but can only write inside the project, temporary folders and toolchain caches, so your other files, such as <code class="notranslate">~/.ssh</code>, stay out of reach. When a command you asked for really needs to write elsewhere, Crumb asks you to approve running just that command outside the sandbox. Your own shell commands are never sandboxed. Full-access mode, or <code class="notranslate">"permissions": {"sandbox": false}</code>, turns this off.</p>
+<p>If an AI service is unavailable, your terminal still works.</p>
+<h2>Make it yours</h2>
+<p>Use model packs for different kinds of work, add focused <a href="https://crumb.elixpo.com/skills" rel="nofollow">skills</a>, install <a href="https://crumb.elixpo.com/plugins" rel="nofollow">plugins</a>, and connect outside services through <a href="https://crumb.elixpo.com/profile/connectors" rel="nofollow">connectors</a>.</p>
+<p>Crumb follows your project's <code class="notranslate">AGENTS.md</code>, the instruction file other coding agents read too, and falls back to <code class="notranslate">CLAUDE.md</code>. It reads them from the repository root down to the folder you are working in, so a nested file can refine the project-wide one. These files guide how Crumb works; they never grant it permissions.</p>
+<h2>Use it from other agents</h2>
+<p>Claude Code, Codex, and other agents can hand Crumb a whole task. In Claude Code:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">/plugin marketplace add elixpo/crumb.elixpo
+/plugin install crumb@elixpo
+</code></pre>
+<p>Other agents can use the <a href="integrations/claude-code/README.md">Crumb skill and MCP server</a> directly.</p>
+<p>Programs that run Crumb as a harness can follow a turn live:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">crumb <span class="pl-c1">exec</span> --stream-json -- <span class="pl-s"><span class="pl-pds">"</span>fix the failing test in crates/api<span class="pl-pds">"</span></span></pre></div>
+<p>Each line on stdout is one JSON event: <code class="notranslate">started</code>, <code class="notranslate">text</code>, <code class="notranslate">reasoning</code>,<br>
+<code class="notranslate">tool_started</code>, <code class="notranslate">tool_finished</code>, <code class="notranslate">tool_output</code> (size only, never the<br>
+contents), <code class="notranslate">file_changed</code>, <code class="notranslate">approval_required</code>, <code class="notranslate">usage</code>, <code class="notranslate">status</code>,<br>
+<code class="notranslate">progress</code>, and finally <code class="notranslate">result</code>, which carries <code class="notranslate">session_id</code>, <code class="notranslate">response</code>,<br>
+<code class="notranslate">finish_reason</code>, and <code class="notranslate">usage</code>, the same fields <code class="notranslate">crumb exec --json</code> prints.<br>
+Errors go to stderr with a non-zero exit status, and killing the process<br>
+cancels the turn.</p>
+<p>Continue a session with <code class="notranslate">--resume &lt;session_id&gt;</code> (the id from the <code class="notranslate">result</code><br>
+event or <code class="notranslate">--json</code> output), and pick a configured model for one turn with<br>
+<code class="notranslate">--model &lt;provider&gt;/&lt;model&gt;</code>; neither changes <code class="notranslate">.crumb/agent.json</code>.</p>
+<h3>In your editor (Agent Client Protocol)</h3>
+<p><code class="notranslate">crumb acp</code> runs Crumb as an <a href="https://agentclientprotocol.com" rel="nofollow">Agent Client Protocol</a><br>
+agent, so editors such as Zed can use it as their coding agent. In Zed, add it<br>
+to <code class="notranslate">settings.json</code>:</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"agent_servers"</span>: {
+    <span class="pl-ent">"Crumb"</span>: {
+      <span class="pl-ent">"type"</span>: <span class="pl-s"><span class="pl-pds">"</span>custom<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"command"</span>: <span class="pl-s"><span class="pl-pds">"</span>crumb<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"args"</span>: [<span class="pl-s"><span class="pl-pds">"</span>acp<span class="pl-pds">"</span></span>],
+      <span class="pl-ent">"env"</span>: {}
+    }
+  }
+}</pre></div>
+<p>Crumb's text, reasoning and tool calls (with their output) stream into the<br>
+editor, approvals appear there as permission prompts, and sessions can be<br>
+listed and resumed. Add <code class="notranslate">--approvals always-ask|sensitive-only|full-access</code><br>
+to <code class="notranslate">args</code> to override the workspace's approval policy. Crumb speaks ACP v1;<br>
+image and audio prompts, and MCP servers offered by the editor, are not<br>
+supported yet.</p>
+<p>To run a turn against any OpenAI-compatible endpoint, such as a harness<br>
+runner's local relay, set <code class="notranslate">CRUMB_EXEC_BASE_URL</code> (and <code class="notranslate">CRUMB_EXEC_API_KEY</code> if<br>
+it needs a key; <code class="notranslate">CRUMB_EXEC_PROTOCOL=openai_responses</code> for the Responses API)<br>
+and pass <code class="notranslate">--model exec/&lt;model-id&gt;</code>. The key is read from the environment when<br>
+the request is sent and is never written to config, sessions or logs.<br>
+Whoever launches Crumb can set the turn's approval policy with<br>
+<code class="notranslate">--approvals always-ask|sensitive-only|full-access</code>; the model cannot change it.</p>
+<h2>Build from source and warm-up (no keys)</h2>
+
+<p>You need stable Rust 1.95 or newer with clippy and rustfmt (see<br>
+<a href="rust-toolchain.toml"><code class="notranslate">rust-toolchain.toml</code></a>). CI runs the tests<br>
+on Linux, macOS and Windows; <code class="notranslate">scripts/test-install.sh</code> needs a POSIX shell<br>
+(use WSL or Git Bash on Windows). No Elixpo keys or AI provider account are<br>
+needed.</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+scripts/test-install.sh
+cargo <span class="pl-c1">test</span> --workspace --all-targets</pre></div>
+<p><strong>What works:</strong> formatting, lints, the installer test and the full workspace<br>
+test suite. Tests use the built-in mock LLM provider, so they never call a<br>
+model. <strong>What is skipped:</strong> <code class="notranslate">evals/</code> needs a provider key and is not part of<br>
+the warm-up; the website in <code class="notranslate">crumb.elixpo/</code> is not needed. <strong>Expected<br>
+result:</strong> every command exits with status 0. If something asks you for a<br>
+secret, open an issue instead of working around it.</p>
+<h2>Development notes</h2>
+<ul>
+<li><a href="docs/reference/environment.md">docs/reference/environment.md</a></li>
+<li><a href="docs/development/mcp-boundary.md">docs/development/mcp-boundary.md</a></li>
+<li><a href="docs/development/account-connector.md">docs/development/account-connector.md</a></li>
+<li><a href="docs/development/provider-configuration.md">docs/development/provider-configuration.md</a></li>
+<li><a href="docs/development/agent-foundation.md">docs/development/agent-foundation.md</a></li>
+<li><a href="docs/development/release-process.md">docs/development/release-process.md</a></li>
+</ul>
+<h2>Configuration and access</h2>
+<p>This repository keeps configuration encrypted with SOPS. Applicants do not need<br>
+any keys: setup, tests and warm-up tasks run locally without decrypting<br>
+configuration. Once accepted, contributors receive SOPS access scoped to their<br>
+work (for example integration tests or staging), revoked when the programme<br>
+ends. Do not try to decrypt or commit configuration; if setup asks for a<br>
+secret, open an issue.</p>
+<h2>License</h2>
+<p>Crumb's code is licensed under the <a href="LICENSE">MIT License</a>. Visual assets under<br>
+<code class="notranslate">crumb.elixpo/public/</code> are licensed under <a href="LICENSES/preferred/CC-BY-4.0">CC-BY-4.0</a>.<br>
+The Elixpo and Lumi names and marks are covered by <a href="TRADEMARKS.md"><code class="notranslate">TRADEMARKS.md</code></a>.</p>
+<h2>Google Summer of Code 2027</h2>
+<p>Elixpo is applying to be a mentoring organisation for Google Summer of Code 2027. Google has not announced the 2027 programme yet, and Elixpo has not been accepted. Crumb hosts one proposed project idea:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Idea</th>
+<th>Size</th>
+<th>Difficulty</th>
+<th>Mentors (primary / backup)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gsoc.elixpo.com/ideas/crumb-connector-contract/" rel="nofollow">Crumb connector contract and offline conformance kit</a></td>
+<td>175 h</td>
+<td>Hard</td>
+<td><a href="https://github.com/Circuit-Overtime">Ayushman Bhattacharya</a> / <a href="https://github.com/ez-vivek">Vivek Yadav</a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p><strong>How to start</strong></p>
+<ol>
+<li>Read the idea page and the programme site at <a href="https://gsoc.elixpo.com" rel="nofollow">gsoc.elixpo.com</a>.</li>
+<li>Build Crumb from source and run the checks in <a href="#build-from-source-and-warm-up-no-keys">Build from source and warm-up</a>.</li>
+<li>Read <a href="docs/product/input-namespaces-and-connectors.md">Input namespaces and connectors</a> and the <a href="docs/development/mcp-boundary.md">MCP boundary</a>, plus the connector planning issues <a href="https://github.com/elixpo/crumb.elixpo/issues/29" data-hovercard-type="issue" data-hovercard-url="/elixpo/crumb.elixpo/issues/29/hovercard">#29</a>, <a href="https://github.com/elixpo/crumb.elixpo/issues/30" data-hovercard-type="issue" data-hovercard-url="/elixpo/crumb.elixpo/issues/30/hovercard">#30</a> and <a href="https://github.com/elixpo/crumb.elixpo/issues/31" data-hovercard-type="issue" data-hovercard-url="/elixpo/crumb.elixpo/issues/31/hovercard">#31</a>.</li>
+<li>Pick a small issue from the <a href="https://github.com/elixpo/crumb.elixpo/issues">issue tracker</a> to learn the codebase and review process.</li>
+</ol>
+<p><strong>Configuration and access:</strong> no keys are needed to apply; see <a href="#configuration-and-access">Configuration and access</a> above.</p>
+<p>Questions go to <strong><a href="mailto:gsoc@elixpo.com">gsoc@elixpo.com</a></strong>. GitHub Discussions for GSoC open once Google announces the 2027 dates.</p>
+<p><em>Google Summer of Code is a programme of Google LLC; Elixpo is applying as a mentoring organisation and is not affiliated with or endorsed by Google.</em></p>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="crumb.elixpo/public/icon-192.png"><img src="crumb.elixpo/public/icon-192.png" width="96" height="96" alt="Crumb app icon" style="max-width: 100%; height: auto; max-height: 96px;"></a>
+</p>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="crumb.elixpo/public/pollinations-favicon.png"><img src="crumb.elixpo/public/pollinations-favicon.png" width="18" height="18" alt="" style="max-width: 100%; height: auto; max-height: 18px;"></a>
+  Powered by <a href="https://pollinations.ai" rel="nofollow">Pollinations</a> · Built by <a href="https://elixpo.com" rel="nofollow">Elixpo</a> for people who live in the terminal.
+</p></article>
+<footer><a href="https://github.com/ZiadtahaM/crumb.elixpo">View on GitHub</a></footer>
+</main></body></html>
